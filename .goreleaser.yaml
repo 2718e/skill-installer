@@ -1,5 +1,5 @@
 version: 2
-project_name: skills
+project_name: spud
 
 before:
   hooks:
@@ -29,20 +29,3 @@ changelog:
       - "^docs:"
       - "^test:"
       - "^chore:"
-
-homebrew_casks:
-  - repository:
-      owner: owainlewis
-      name: homebrew-tap
-      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
-    homepage: "https://github.com/owainlewis/skills"
-    description: "Minimalist, agent-first installer for agent skills"
-    # Clear the quarantine attribute so the unsigned binary runs without a
-    # Gatekeeper prompt.
-    hooks:
-      post:
-        install: |
-          if OS.mac?
-            system_command "/usr/bin/xattr",
-              args: ["-dr", "com.apple.quarantine", "#{staged_path}/skills"]
-          end

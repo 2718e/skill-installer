@@ -20,6 +20,7 @@ type Entry struct {
 	Ref     string   `toml:"ref,omitempty"`
 	Skills  []string `toml:"skills,omitempty"`  // subset of discovered skills; empty = all
 	Targets []string `toml:"targets,omitempty"` // agent names; empty = DefaultTargets
+	Dirs    []string `toml:"dirs,omitempty"`    // literal install directories
 	Scope   string   `toml:"scope,omitempty"`   // "global" | "project"
 }
 
