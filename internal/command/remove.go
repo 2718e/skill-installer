@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/owainlewis/skills/internal/agents"
-	"github.com/owainlewis/skills/internal/config"
-	"github.com/owainlewis/skills/internal/installer"
+	"github.com/2718e/skill-installer/internal/agents"
+	"github.com/2718e/skill-installer/internal/config"
+	"github.com/2718e/skill-installer/internal/installer"
 )
 
 // Remove uninstalls a skill by name from every target directory it is installed

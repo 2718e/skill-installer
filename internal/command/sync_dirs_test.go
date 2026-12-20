@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/owainlewis/skills/internal/config"
+	"github.com/2718e/skill-installer/internal/config"
 )
 
 func TestManifestMultipleDirectories(t *testing.T) {

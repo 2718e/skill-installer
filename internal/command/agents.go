@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"text/tabwriter"
 
-	"github.com/owainlewis/skills/internal/agents"
+	"github.com/2718e/skill-installer/internal/agents"
 )
 
 // agentRow is the JSON/`agents` shape for one known agent.

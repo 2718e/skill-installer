@@ -14,9 +14,9 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/owainlewis/skills/internal/agents"
-	"github.com/owainlewis/skills/internal/command"
-	"github.com/owainlewis/skills/internal/gitx"
+	"github.com/2718e/skill-installer/internal/agents"
+	"github.com/2718e/skill-installer/internal/command"
+	"github.com/2718e/skill-installer/internal/gitx"
 )
 
 // version is set at build time via -ldflags "-X main.version=...".
@@ -38,7 +38,7 @@ Commands:
 Common flags: --agent a,b  --skill x,y  --global|--project  --json  --yes  --prune
 Sources: owner/repo[/path], https URL, or git@host:owner/repo.git (private via your git auth)
 
-Docs: https://github.com/owainlewis/skills`
+Docs: https://github.com/2718e/skill-installer`
 
 func main() {
 	os.Exit(run(os.Args[1:]))

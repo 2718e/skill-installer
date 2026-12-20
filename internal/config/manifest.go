@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/2718e/skill-installer/internal/agents"
+	"github.com/2718e/skill-installer/internal/pathx"
 	"github.com/BurntSushi/toml"
-	"github.com/owainlewis/skills/internal/agents"
-	"github.com/owainlewis/skills/internal/pathx"
 )
 
 // Entry is a single desired skill in the manifest.

@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"sort"
 
-	"github.com/owainlewis/skills/internal/pathx"
+	"github.com/2718e/skill-installer/internal/pathx"
 )
 
 // Scope selects which of an agent's directories to use.

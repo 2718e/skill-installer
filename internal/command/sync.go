@@ -6,10 +6,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/owainlewis/skills/internal/agents"
-	"github.com/owainlewis/skills/internal/config"
-	"github.com/owainlewis/skills/internal/installer"
-	"github.com/owainlewis/skills/internal/pathx"
+	"github.com/2718e/skill-installer/internal/agents"
+	"github.com/2718e/skill-installer/internal/config"
+	"github.com/2718e/skill-installer/internal/installer"
+	"github.com/2718e/skill-installer/internal/pathx"
 )
 
 // reconcileOpts tunes the shared sync/update engine.
