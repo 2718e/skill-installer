@@ -1,4 +1,4 @@
-module github.com/owainlewis/skills
+module github.com/2718e/skill-installer
 
 go 1.25.4
 

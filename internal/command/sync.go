@@ -6,9 +6,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/owainlewis/skills/internal/agents"
-	"github.com/owainlewis/skills/internal/config"
-	"github.com/owainlewis/skills/internal/installer"
+	"github.com/2718e/skill-installer/internal/agents"
+	"github.com/2718e/skill-installer/internal/config"
+	"github.com/2718e/skill-installer/internal/installer"
+	"github.com/2718e/skill-installer/internal/pathx"
 )
 
 // reconcileOpts tunes the shared sync/update engine.
@@ -44,6 +45,17 @@ func reconcile(ctx context.Context, e *Env, opts reconcileOpts) error {
 			scope = agents.Global // batch default when never chosen
 		}
 		targets, err := e.resolveTargets(reg, e.targetNames(m, entry), scope)
+		if e.DirOverride == "" && len(entry.Dirs) > 0 {
+			targets = nil
+			err = nil
+			for _, dir := range entry.Dirs {
+				dir = pathx.ExpandHome(dir)
+				if !filepath.IsAbs(dir) {
+					dir = filepath.Join(filepath.Dir(m.Path()), dir)
+				}
+				targets = append(targets, target{Dir: filepath.Clean(dir)})
+			}
+		}
 		if err != nil {
 			e.logf("error: %s: %v", entry.Source, err)
 			failed++
@@ -70,7 +82,7 @@ func reconcile(ctx context.Context, e *Env, opts reconcileOpts) error {
 		logResults(e, results)
 	}
 
-	if opts.prune {
+	if opts.prune && failed == 0 {
 		// Prune every dir we touched plus any dir that still carries our
 		// lockfile from a previous sync — so dropping a target cleans it too.
 		pruneDirs := map[string]bool{}

@@ -1,15 +1,15 @@
 #!/bin/sh
 # Install the `skills` binary from GitHub Releases.
 #
-#   curl -fsSL https://raw.githubusercontent.com/owainlewis/skills/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/2718e/skill-installer/main/install.sh | sh
 #
 # Environment:
 #   VERSION   release tag to install (default: latest), e.g. VERSION=v0.1.0
 #   BINDIR    install directory (default: /usr/local/bin, fallback ~/.local/bin)
 set -eu
 
-REPO="owainlewis/skills"
-BIN="skills"
+REPO="2718e/skill-installer"
+BIN="spud"
 
 os=$(uname -s)
 case "$os" in

@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/2718e/skill-installer/internal/agents"
+	"github.com/2718e/skill-installer/internal/pathx"
 	"github.com/BurntSushi/toml"
-	"github.com/owainlewis/skills/internal/agents"
-	"github.com/owainlewis/skills/internal/pathx"
 )
 
 // Entry is a single desired skill in the manifest.
@@ -20,6 +20,7 @@ type Entry struct {
 	Ref     string   `toml:"ref,omitempty"`
 	Skills  []string `toml:"skills,omitempty"`  // subset of discovered skills; empty = all
 	Targets []string `toml:"targets,omitempty"` // agent names; empty = DefaultTargets
+	Dirs    []string `toml:"dirs,omitempty"`    // literal install directories
 	Scope   string   `toml:"scope,omitempty"`   // "global" | "project"
 }
 

@@ -12,12 +12,12 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/owainlewis/skills/internal/agents"
-	"github.com/owainlewis/skills/internal/config"
-	"github.com/owainlewis/skills/internal/gitx"
-	"github.com/owainlewis/skills/internal/installer"
-	"github.com/owainlewis/skills/internal/skill"
-	"github.com/owainlewis/skills/internal/source"
+	"github.com/2718e/skill-installer/internal/agents"
+	"github.com/2718e/skill-installer/internal/config"
+	"github.com/2718e/skill-installer/internal/gitx"
+	"github.com/2718e/skill-installer/internal/installer"
+	"github.com/2718e/skill-installer/internal/skill"
+	"github.com/2718e/skill-installer/internal/source"
 )
 
 // Env carries shared configuration and I/O for a command invocation.

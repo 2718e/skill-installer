@@ -16,13 +16,7 @@ interactively, or non-interactively via flags.
 ## Install
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/owainlewis/skills/main/install.sh | sh
-```
-
-or with Homebrew:
-
-```sh
-brew install owainlewis/tap/skills
+curl -fsSL https://raw.githubusercontent.com/2718e/skill-installer/main/install.sh | sh
 ```
 
 Requires `git` on your PATH.
@@ -183,3 +177,21 @@ pickers are only used in a terminal; non-interactive use never touches them.
 ## License
 
 MIT
+
+### Installing into multiple directories
+
+A skill entry can list literal destination directories, including directories in
+multiple projects. Each discovered skill is installed as a subdirectory of each
+destination. Relative paths are resolved from the directory containing the
+manifest; `~` expands to the current user's home directory.
+
+```toml
+[[skill]]
+source = "owner/repository"
+dirs = ["../project-one/custom-skills", "../project-two/tools/skills", "~/shared-skills"]
+```
+
+`dirs` replaces agent and scope selection for that entry. The `--dir` override
+still takes precedence. Lockfiles live in each destination. When removing a
+destination from the manifest, clean up its installed skills separately: sync
+cannot discover arbitrary paths that are no longer listed.

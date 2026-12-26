@@ -7,8 +7,8 @@ import (
 	"strings"
 	"text/tabwriter"
 
-	"github.com/owainlewis/skills/internal/agents"
-	"github.com/owainlewis/skills/internal/config"
+	"github.com/2718e/skill-installer/internal/agents"
+	"github.com/2718e/skill-installer/internal/config"
 )
 
 // allTargetDirs returns the distinct (agent, dir) targets referenced by the

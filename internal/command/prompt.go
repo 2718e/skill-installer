@@ -3,7 +3,7 @@ package command
 import (
 	"github.com/charmbracelet/huh"
 
-	"github.com/owainlewis/skills/internal/agents"
+	"github.com/2718e/skill-installer/internal/agents"
 )
 
 // pickSkills asks which discovered skills to install. All are checked by
