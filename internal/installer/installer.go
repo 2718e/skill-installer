@@ -29,9 +29,17 @@ func Install(destDir, name, srcDir string) error {
 
 	// Swap: move any existing copy aside, move staging into place, delete old.
 	backup := ""
-	if _, err := os.Lstat(final); err == nil {
-		backup = final + ".old"
-		os.RemoveAll(backup)
+	exists, err := checkDestination(final)
+	if err != nil {
+		return err
+	}
+	if exists {
+		backupDir, err := os.MkdirTemp(destDir, ".backup-*")
+		if err != nil {
+			return err
+		}
+		defer os.Remove(backupDir)
+		backup = filepath.Join(backupDir, "previous")
 		if err := os.Rename(final, backup); err != nil {
 			return err
 		}
@@ -48,9 +56,28 @@ func Install(destDir, name, srcDir string) error {
 	return nil
 }
 
+// Spud copies skill directories. A top-level link belongs to another manager.
+func checkDestination(path string) (bool, error) {
+	info, err := os.Lstat(path)
+	if os.IsNotExist(err) {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	if info.Mode()&os.ModeSymlink != 0 {
+		return false, fmt.Errorf("refusing to modify symlink %s", path)
+	}
+	return true, nil
+}
+
 // Remove deletes destDir/<name>. A missing directory is not an error.
 func Remove(destDir, name string) error {
-	return os.RemoveAll(filepath.Join(destDir, name))
+	path := filepath.Join(destDir, name)
+	if exists, err := checkDestination(path); err != nil || !exists {
+		return err
+	}
+	return os.RemoveAll(path)
 }
 
 func copyTree(src, dst string) error {

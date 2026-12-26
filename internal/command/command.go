@@ -220,7 +220,7 @@ func contains(ss []string, s string) bool {
 }
 
 func installedOnDisk(dir, name string) bool {
-	info, err := os.Stat(filepath.Join(dir, name))
+	info, err := os.Lstat(filepath.Join(dir, name))
 	return err == nil && info.IsDir()
 }
 
